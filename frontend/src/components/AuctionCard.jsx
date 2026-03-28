@@ -47,6 +47,12 @@ export default function AuctionCard({ auction, publicKey, onBid }) {
         </div>
       </div>
 
+      {isEnded && (
+        <div className="winner-banner">
+          Winner: {auction.highest_bidder.slice(0,6)}...{auction.highest_bidder.slice(-4)}
+        </div>
+      )}
+
       <div className="card-footer">
         <span className="seller">
           {auction.seller.slice(0, 6)}...{auction.seller.slice(-4)}

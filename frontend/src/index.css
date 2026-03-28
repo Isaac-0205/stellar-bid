@@ -215,6 +215,16 @@ body {
 .error-icon { font-size: 1.3rem; flex-shrink: 0; }
 .error-toast strong { display: block; color: #f87171; font-size: 0.9rem; margin-bottom: 0.2rem; }
 .error-toast p { color: #bb9999; font-size: 0.82rem; line-height: 1.4; }
+.winner-banner {
+  background: #14532d44;
+  border: 1px solid #166534;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  color: #4ade80;
+  text-align: center;
+}
+
 .error-toast button {
   background: none;
   border: none;

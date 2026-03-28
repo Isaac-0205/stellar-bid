@@ -53,7 +53,7 @@ export default function App() {
         ) : (
           <>
             <div className="section-header">
-              <h2>Live Auctions</h2>
+              <h2>Live Auctions ({auctions.length})</h2>
               <CreateAuction onCreate={handleCreate} txStatus={txStatus} />
             </div>
 
