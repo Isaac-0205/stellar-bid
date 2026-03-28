@@ -1,0 +1,226 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f0f13;
+  color: #e8e8f0;
+  min-height: 100vh;
+}
+
+/* ── Layout ────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.main { flex: 1; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; width: 100%; }
+
+.hero {
+  text-align: center;
+  padding: 6rem 1rem;
+}
+.hero h1 { font-size: 2.4rem; margin-bottom: 1rem; color: #fff; }
+.hero p  { color: #9999bb; font-size: 1.1rem; margin-bottom: 2rem; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.section-header h2 { font-size: 1.4rem; color: #fff; }
+
+.empty {
+  text-align: center;
+  padding: 4rem;
+  color: #666688;
+}
+
+/* ── Wallet bar ────────────────────────────── */
+.wallet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #1e1e2e;
+  background: #0d0d11;
+}
+.app-title { font-size: 1.2rem; font-weight: 700; color: #a78bfa; }
+.wallet-info { display: flex; align-items: center; gap: 0.75rem; }
+.wallet-address {
+  font-family: monospace;
+  font-size: 0.85rem;
+  background: #1a1a2e;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  color: #a78bfa;
+}
+
+/* ── Buttons ───────────────────────────────── */
+.btn {
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:not(:disabled):hover { opacity: 0.88; }
+.btn:not(:disabled):active { transform: scale(0.97); }
+.btn-primary  { background: #7c3aed; color: #fff; }
+.btn-outline  { background: transparent; border: 1px solid #333355; color: #cccce8; }
+.btn-lg       { padding: 0.8rem 2rem; font-size: 1rem; }
+.create-btn   { white-space: nowrap; }
+
+/* ── Auction grid ──────────────────────────── */
+.auction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Auction card ──────────────────────────── */
+.auction-card {
+  background: #15151f;
+  border: 1px solid #1e1e2e;
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s;
+}
+.auction-card:hover { border-color: #7c3aed44; }
+.auction-card.ended { opacity: 0.6; }
+
+.card-header { display: flex; align-items: center; justify-content: space-between; }
+.auction-id  { font-size: 0.78rem; color: #666688; font-family: monospace; }
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  letter-spacing: 0.05em;
+}
+.badge-live  { background: #14532d44; color: #4ade80; border: 1px solid #166534; }
+.badge-ended { background: #1a1a2e;   color: #666688; border: 1px solid #2d2d44; }
+
+.auction-card h3 { font-size: 1.05rem; color: #fff; }
+.item-desc { font-size: 0.85rem; color: #9999bb; line-height: 1.5; }
+
+.bid-info {
+  display: flex;
+  justify-content: space-between;
+  background: #0d0d15;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+.bid-info > div { display: flex; flex-direction: column; gap: 0.25rem; }
+.label      { font-size: 0.72rem; color: #666688; text-transform: uppercase; letter-spacing: 0.06em; }
+.bid-amount { font-size: 1.2rem; font-weight: 700; color: #a78bfa; }
+.countdown  { font-size: 1rem; font-weight: 600; color: #e8e8f0; font-family: monospace; }
+.countdown.urgent { color: #f87171; }
+
+.card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.25rem; }
+.seller       { font-size: 0.78rem; color: #555577; font-family: monospace; }
+.your-auction { font-size: 0.78rem; color: #7c3aed; font-weight: 600; }
+
+/* ── Modal ─────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+.modal {
+  background: #15151f;
+  border: 1px solid #2a2a3e;
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.modal h2 { color: #fff; font-size: 1.3rem; }
+.modal-subtitle { color: #9999bb; font-size: 0.9rem; margin-top: -0.4rem; }
+
+.modal label { font-size: 0.8rem; color: #9999bb; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  background: #0d0d15;
+  border: 1px solid #2a2a3e;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  color: #e8e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.modal input:focus,
+.modal textarea:focus { border-color: #7c3aed; }
+.modal textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+.modal-actions { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem; }
+
+/* ── Tx status ─────────────────────────────── */
+.tx-status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.status-pending { background: #1e1a00; color: #fbbf24; border: 1px solid #92400e; }
+.status-success { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+.status-failed  { background: #2d0a0a; color: #f87171; border: 1px solid #7f1d1d; }
+
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid #fbbf2444;
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error toast ───────────────────────────── */
+.error-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: #1a0a0a;
+  border: 1px solid #7f1d1d;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 360px;
+  z-index: 100;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } }
+
+.error-icon { font-size: 1.3rem; flex-shrink: 0; }
+.error-toast strong { display: block; color: #f87171; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.error-toast p { color: #bb9999; font-size: 0.82rem; line-height: 1.4; }
+.error-toast button {
+  background: none;
+  border: none;
+  color: #666688;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  flex-shrink: 0;
+}
