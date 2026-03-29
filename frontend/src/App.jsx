@@ -1,17 +1,23 @@
 import { useState } from "react";
-import { useWallet }  from "./hooks/useWallet";
-import { useAuction } from "./hooks/useAuction";
-import WalletConnect  from "./components/WalletConnect";
-import CreateAuction  from "./components/CreateAuction";
-import AuctionCard    from "./components/AuctionCard";
-import BidModal       from "./components/BidModal";
-import ErrorToast     from "./components/ErrorToast";
+import { useWallet }    from "./hooks/useWallet";
+import { useAuction }   from "./hooks/useAuction";
+import WalletConnect    from "./components/WalletConnect";
+import CreateAuction    from "./components/CreateAuction";
+import AuctionCard      from "./components/AuctionCard";
+import BidModal         from "./components/BidModal";
+import ErrorToast       from "./components/ErrorToast";
+import SkeletonCard     from "./components/SkeletonCard";
 import "./index.css";
 
 export default function App() {
   const { publicKey, connecting, connect, disconnect, signTx } = useWallet();
-  const { auctions, txStatus, setTxStatus, createAuction, placeBid } =
-    useAuction(publicKey, signTx);
+  const {
+    auctions,
+    txStatus, setTxStatus,
+    txStep,   txError,
+    isLoading,
+    createAuction, placeBid,
+  } = useAuction(publicKey, signTx);
 
   const [selectedAuction, setSelectedAuction] = useState(null);
   const [error, setError] = useState(null);
@@ -31,6 +37,9 @@ export default function App() {
       setError(e);
     }
   }
+
+  // Show skeletons only on the very first load (no auctions fetched yet)
+  const showSkeletons = isLoading && auctions.length === 0;
 
   return (
     <div className="app">
@@ -57,7 +66,13 @@ export default function App() {
               <CreateAuction onCreate={handleCreate} txStatus={txStatus} />
             </div>
 
-            {auctions.length === 0 ? (
+            {showSkeletons ? (
+              <div className="auction-grid">
+                <SkeletonCard />
+                <SkeletonCard />
+                <SkeletonCard />
+              </div>
+            ) : auctions.length === 0 ? (
               <div className="empty">
                 <p>No auctions yet — create the first one!</p>
               </div>
@@ -81,6 +96,8 @@ export default function App() {
         <BidModal
           auction={selectedAuction}
           txStatus={txStatus}
+          txStep={txStep}
+          txError={txError}
           onBid={handleBid}
           onClose={() => { setSelectedAuction(null); setTxStatus(null); }}
         />

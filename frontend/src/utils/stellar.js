@@ -65,9 +65,9 @@ export function classifyError(error) {
   };
 }
 
-export async function callContract({ method, args, publicKey, signTx }) {
+export async function callContract({ method, args, publicKey, signTx, onStep }) {
+  onStep?.(1); // Build
   const account = await server.getAccount(publicKey);
-
   const tx = new TransactionBuilder(account, {
     fee: BASE_FEE,
     networkPassphrase: NETWORK_PASSPHRASE,
@@ -76,19 +76,20 @@ export async function callContract({ method, args, publicKey, signTx }) {
     .setTimeout(30)
     .build();
 
+  onStep?.(2); // Simulate
   const simResult = await server.simulateTransaction(tx);
   if (rpc.Api.isSimulationError(simResult)) {
     throw new Error(simResult.error);
   }
-
   const assembled = rpc.assembleTransaction(tx, simResult).build();
 
+  onStep?.(3); // Sign
   const signedXdr = await signTx(assembled.toXDR());
 
+  onStep?.(4); // Submit
   const submitted = await server.sendTransaction(
     TransactionBuilder.fromXDR(signedXdr, NETWORK_PASSPHRASE)
   );
-
   if (submitted.status === "ERROR") {
     throw new Error(submitted.errorResult?.result().toString() ?? "Submit error");
   }

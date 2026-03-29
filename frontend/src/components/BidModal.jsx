@@ -1,23 +1,23 @@
 import { useState } from "react";
+import TxProgress from "./TxProgress";
 
 const STATUS_UI = {
-  pending: { label: "Submitting to chain...", cls: "status-pending" },
   success: { label: "✓ Bid placed successfully!", cls: "status-success" },
   failed:  { label: "✗ Transaction failed",       cls: "status-failed" },
   timeout: { label: "✗ Timed out",                cls: "status-failed" },
 };
 
-export default function BidModal({ auction, txStatus, onBid, onClose }) {
+export default function BidModal({ auction, txStatus, txStep, txError, onBid, onClose }) {
   const [amount, setAmount] = useState("");
-  const minBid = (Number(auction.highest_bid) / 1e7 + 0.0000001).toFixed(7);
 
   async function handleBid() {
     const stroops = Math.floor(parseFloat(amount) * 1e7);
     await onBid({ auctionId: Number(auction.id), amount: stroops });
   }
 
-  const statusUi = STATUS_UI[txStatus];
-  const isPending = txStatus === "pending";
+  const isPending  = txStatus === "pending";
+  const showSteps  = txStep > 0;
+  const statusUi   = !showSteps ? STATUS_UI[txStatus] : null;
 
   return (
     <div className="modal-overlay">
@@ -35,9 +35,10 @@ export default function BidModal({ auction, txStatus, onBid, onClose }) {
           disabled={isPending}
         />
 
+        {showSteps && <TxProgress currentStep={txStep} error={txError} />}
+
         {statusUi && (
           <div className={`tx-status ${statusUi.cls}`}>
-            {isPending && <span className="spinner" />}
             {statusUi.label}
           </div>
         )}
